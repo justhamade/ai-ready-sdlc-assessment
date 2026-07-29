@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,37 +12,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
-  const metadataBase = host ? new URL(`${protocol}://${host}`) : undefined;
+const siteUrl = "https://justhamade.github.io/ai-ready-sdlc-assessment";
 
-  return {
-    metadataBase,
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: "AI-Ready SDLC Maturity Assessment",
+  description:
+    "Assess the engineering capabilities that determine how much AI agent autonomy your organization can safely support.",
+  icons: {
+    icon: `${siteUrl}/favicon.png`,
+    shortcut: `${siteUrl}/favicon.png`,
+  },
+  openGraph: {
+    title: "How much AI autonomy has your engineering system earned?",
+    description:
+      "A practical 20-question assessment for technology leaders. Score your AI-ready SDLC maturity and find the capability constraining safe agent autonomy.",
+    type: "website",
+    url: siteUrl,
+    images: [`${siteUrl}/og.png`],
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "AI-Ready SDLC Maturity Assessment",
     description:
-      "Assess the engineering capabilities that determine how much AI agent autonomy your organization can safely support.",
-    icons: {
-      icon: "/favicon.png",
-      shortcut: "/favicon.png",
-    },
-    openGraph: {
-      title: "How much AI autonomy has your engineering system earned?",
-      description:
-        "A practical 20-question assessment for technology leaders. Score your AI-ready SDLC maturity and find the capability constraining safe agent autonomy.",
-      type: "website",
-      images: ["/og.png"],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "AI-Ready SDLC Maturity Assessment",
-      description:
-        "Score your engineering maturity and find the capability constraining safe AI autonomy.",
-      images: ["/og.png"],
-    },
-  };
-}
+      "Score your engineering maturity and find the capability constraining safe AI autonomy.",
+    images: [`${siteUrl}/og.png`],
+  },
+};
 
 export default function RootLayout({
   children,
